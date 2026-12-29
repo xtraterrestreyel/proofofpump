@@ -7,7 +7,7 @@ const CONFIG = {
   contract: '',        // paste the token address here after launch
   buyUrl: '',          // your pump.fun link
   xUrl: 'https://x.com/Dev_CheckDM',
-  telegramUrl: '',
+  telegramUrl: 'https://t.me/ProofOfPump',
   // The name of the visitor counter. Swap in whatever makes you laugh.
   counterLabel: 'Devs who actually checked DM',
   // Worldwide leaderboards. Leave blank and scores stay on each player's device.
@@ -266,7 +266,7 @@ function DevRun(api) {
           if (o.k === 'candle') { o.gone = 1; bonus += 25; beep(800, .06, 'sine', 1200); fx.add('+25', o.x, GY + o.y, '#1a7f45'); }
           else if (o.k === 'coffee') { o.gone = 1; caf = 4.5; beep(400, .3, 'sine', 1100); fx.add('CAFFEINATED', W / 2, 150, '#ffd766', 32); }
           else if (caf) { o.gone = 1; bonus += 50; beep(140, .15, 'square', 60); fx.add('Blocked +50', o.x, GY - 90); }
-          else if (!dead) { dead = true; api.end(`You ran ${Math.floor(dist / 10)} metres and then opened the DM. It was a price list.`); }
+          else if (!dead) { dead = true; api.end(`You ran ${Math.floor(dist / 10)} meters and then opened the DM. It was a price list.`); }
         }
       }
       things = things.filter(o => o.x > -120 && !o.gone); G.score = Math.floor(dist / 10) + bonus;
