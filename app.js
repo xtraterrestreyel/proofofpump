@@ -103,6 +103,11 @@ const Count = {
     return /(^|\.)pump\.fun$/.test(h) ? 'pumpfun' : /^(x\.com|t\.co|twitter\.com)$/.test(h) ? 'x' : /(^|\.)(t\.me|telegram\.org)$/.test(h) ? 'telegram' : 'other';
   },
   add(kind) { return this.on ? LB.req('rpc/bump', { method: 'POST', body: JSON.stringify({ p_kind: kind, p_source: this.source() }) }) : Promise.resolve(); },
+  // Counts the certificate and lets the Telegram bot announce it.
+  certificate(game, name, score) {
+    if (!this.on) return Promise.resolve();
+    return LB.req('rpc/issue_certificate', { method: 'POST', body: JSON.stringify({ p_game: game, p_name: name, p_score: score, p_source: this.source() }) }).catch(() => this.add('certificate_' + game));
+  },
   async show() {
     if (!LB.global) return;
     try {
@@ -413,7 +418,7 @@ function finish(reason) {
   let issued = false; // one certificate per finished game, however many times it is downloaded
   const cert = btn('Certificate', '', () => {
     certificate(g.name, score, rank, cleanName(inp.value) || 'Unnamed Dev');
-    if (!issued) { issued = true; Count.add('certificate_' + id).then(() => Count.show()).catch(() => { issued = false; }); }
+    if (!issued) { issued = true; Count.certificate(id, cleanName(inp.value) || 'Unnamed Dev', score).then(() => Count.show()).catch(() => { issued = false; }); }
   });
   const boards = btn('See leaderboard', '', () => { stage.close(); setTimeout(() => $('#leaderboard').scrollIntoView(), 60); });
   const back = btn('Back to site', '', () => stage.close());
