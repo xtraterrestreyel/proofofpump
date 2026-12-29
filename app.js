@@ -1,20 +1,5 @@
 'use strict';
-/* ============================================================
-   EDIT THIS BLOCK. Everything else can stay as it is.
-   ============================================================ */
-const CONFIG = {
-  ticker: 'POP',
-  contract: '',        // paste the token address here after launch
-  buyUrl: '',          // your pump.fun link
-  xUrl: 'https://x.com/Dev_CheckDM',
-  telegramUrl: 'https://t.me/ProofOfPump',
-  // The name of the visitor counter. Swap in whatever makes you laugh.
-  counterLabel: 'Devs who actually checked DM',
-  // Worldwide leaderboards. Leave blank and scores stay on each player's device.
-  supabaseUrl: 'https://mkqxzwhbvdkxeyihwnnv.supabase.co',
-  supabaseKey: 'sb_publishable_zcOSvcKxWUbDY9m3Bsgn8A_EUmZUiRr' // the PUBLISHABLE / anon key only, never the secret key
-};
-
+// Settings live in config.js.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -71,7 +56,7 @@ if (CONFIG.contract) {
   $('#ca').textContent = CONFIG.contract; const b = $('#copyCa'); b.hidden = false;
   b.onclick = async () => { try { await navigator.clipboard.writeText(CONFIG.contract); b.textContent = 'Copied'; } catch { b.textContent = 'Select it by hand'; } };
 }
-for (const [id, u] of [['buy', CONFIG.buyUrl], ['lx', CONFIG.xUrl], ['ltg', CONFIG.telegramUrl]]) if (/^https:\/\//.test(u)) { $('#' + id).href = u; $('#' + id).hidden = false; }
+for (const [id, u] of [['lx', CONFIG.xUrl], ['ltg', CONFIG.telegramUrl]]) if (/^https:\/\//.test(u)) { $('#' + id).href = u; $('#' + id).hidden = false; }
 
 /* ---------- Leaderboards ---------- */
 const LB = {

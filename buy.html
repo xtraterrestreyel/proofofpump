@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procurement | Proof of Pump</title>
+<meta name="description" content="The Proof of Pump procurement department. Live chart, live transactions, no advice.">
+<meta property="og:title" content="Procurement department">
+<meta property="og:description" content="Live chart, live transactions, no advice.">
+<meta property="og:image" content="https://proofofpump.dev/og.png">
+<meta property="og:url" content="https://proofofpump.dev/buy.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='6' width='28' height='22' rx='3' fill='%230c2340'/%3E%3Cpath d='M2 9l12 9 12-9' fill='none' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='25' cy='7' r='7' fill='%23e3262e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="buy-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 28" aria-hidden="true"><rect y="4" width="28" height="22" rx="2"/><path d="M2 7l12 9 12-9"/><circle cx="26" cy="6" r="6"/></svg>Proof of Pump</a>
+    <nav aria-label="Main"><a href="#chart">Chart</a><a href="#desk">Trading desk</a><a href="#assessment">Assessment</a><a href="index.html#training">Training</a></nav>
+    <a class="btn dm-btn" href="index.html">Back to site</a>
+  </div>
+</header>
+<main id="main">
+<section class="buy-hero">
+  <div class="wrap buy-title">
+    <div><h1>Procurement department</h1><p class="lede">Where devs acquire $<span data-ticker>POP</span>. All requests are processed immediately and reviewed never.</p></div>
+    <div class="ca"><span>Official contract address</span><code id="ca">Not launched yet</code><button id="copyCa" hidden>Copy</button></div>
+  </div>
+</section>
+<section class="figures"><dl class="wrap buy-stats" id="stats"></dl></section>
+
+<section class="desk-section">
+  <div class="wrap desk-grid">
+    <div id="chart">
+      <div class="chart-bar">
+        <div class="tabs" role="group" aria-label="Chart view" id="views"><button data-v="both" aria-pressed="true">Everything</button><button data-v="chart" aria-pressed="false">Chart</button><button data-v="txns" aria-pressed="false">Transactions</button></div>
+        <button class="btn" id="flip" aria-pressed="false">View as a promoter</button>
+      </div>
+      <div class="chart-box" id="chartBox"></div>
+      <p class="fine" id="chartNote"></p>
+    </div>
+    <aside id="desk" aria-labelledby="deskTitle">
+      <h2 id="deskTitle">Trading desk</h2>
+      <div id="swap"></div>
+      <p class="fine">Check that the contract address matches this page before you approve anything. We will never ask for your seed phrase, and neither will anyone honest.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap two">
+    <div><h2>Is it pumping?</h2><p class="intro">An official ruling, updated every 30 seconds.</p></div>
+    <div class="ruling"><p class="verdict" id="verdict"></p><p id="reason"></p><div class="split-bar" id="bar" hidden><span id="barBuy"></span></div><div class="split-key" id="barKey" hidden><span id="nBuy"></span><span id="nSell"></span></div></div>
+  </div>
+</section>
+
+<section id="assessment">
+  <div class="wrap two">
+    <div><h2>Suitability assessment</h2><p class="intro">Required by a department we made up. Answer honestly.</p></div>
+    <form id="quiz"></form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p><b>Proof of Pump is a parody.</b> $<span data-ticker>POP</span> is a joke token with no utility, no team promises and no expectation of profit. Nothing here is financial advice, and it could easily go to zero. Only spend what you can afford to lose.</p>
+    <p>Chart and transactions by <a href="https://dexscreener.com" target="_blank" rel="noopener">DEX Screener</a>.</p>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="buy.js"></script>
+</body>
+</html>
