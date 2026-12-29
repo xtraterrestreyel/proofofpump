@@ -6,7 +6,7 @@ const CONFIG = {
   ticker: 'POP',
   contract: '',        // paste the token address here after launch
   buyUrl: '',          // your pump.fun link
-  xUrl: '',
+  xUrl: 'https://x.com/Dev_CheckDM',
   telegramUrl: '',
   // The name of the visitor counter. Swap in whatever makes you laugh.
   counterLabel: 'Devs who actually checked DM',
