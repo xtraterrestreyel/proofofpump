@@ -9,7 +9,7 @@ const CONFIG = {
   telegramUrl: 'https://t.me/ProofOfPump',
   // The name of the visitor counter. Swap in whatever makes you laugh.
   counterLabel: 'Devs who actually checked DM',
-  // Your COOKd server's address. Optional: adds the security scan and higher limits to the swap.
+  // Optional swap server address. Leave this empty.
   cookdApi: '',
   // Worldwide leaderboards. Leave blank and scores stay on each player's device.
   supabaseUrl: 'https://mkqxzwhbvdkxeyihwnnv.supabase.co',

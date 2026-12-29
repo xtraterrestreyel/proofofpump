@@ -56,7 +56,7 @@ function desk() {
   if (!MINT) { d.append(el('h3', '', 'Closed until launch'), el('p', '', 'The trading desk opens when the token does. Until then, anyone selling you $' + CONFIG.ticker + ' is selling you a story.')); const a = el('a', 'btn navyfill', 'Get certified while you wait'); a.href = 'index.html#training'; d.append(a); return; }
   d.className = 'desk-live'; d.append(el('p', 'fine', 'Opening the trading desk'));
   window.__POP_SWAP__ = { mint: MINT, cookdApi: CONFIG.cookdApi, rpc: CONFIG.supabaseUrl ? CONFIG.supabaseUrl.replace(/\/$/, '') + '/functions/v1/pop-rpc' : '' };
-  const s = el('script'); s.src = 'cookd-swap.js?v=8'; s.onerror = () => pumpLink(d); document.body.append(s);
+  const s = el('script'); s.src = 'cookd-swap.js?v=9'; s.onerror = () => pumpLink(d); document.body.append(s);
 }
 function pumpLink(d) {
   d.className = 'desk'; d.replaceChildren(el('h3', '', 'Acquire $' + CONFIG.ticker), el('p', '', 'The trading desk did not load. You can still trade on pump.fun with your own wallet.'));
