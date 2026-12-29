@@ -8,6 +8,8 @@ const CONFIG = {
   buyUrl: '',          // your pump.fun link
   xUrl: '',
   telegramUrl: '',
+  // The name of the visitor counter. Swap in whatever makes you laugh.
+  counterLabel: 'Devs who actually checked DM',
   // Worldwide leaderboards. Leave blank and scores stay on each player's device.
   supabaseUrl: 'https://mkqxzwhbvdkxeyihwnnv.supabase.co',
   supabaseKey: 'sb_publishable_zcOSvcKxWUbDY9m3Bsgn8A_EUmZUiRr' // the PUBLISHABLE / anon key only, never the secret key
@@ -87,6 +89,31 @@ const LB = {
   async submit(g, name, score) {
     if (this.global) return this.req('scores', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ game: g, name, score }) });
     store.set('pop_' + g, [...this.local(g), { name, score }].sort((a, b) => b.score - a.score).slice(0, 50));
+  }
+};
+/* ---------- Visitor and certificate counters ---------- */
+const Count = {
+  // Only the real website counts, so previews and tests never inflate the numbers.
+  on: LB.global && /^(www\.)?proofofpump\.dev$/.test(location.hostname),
+  source() {
+    const from = (new URLSearchParams(location.search).get('from') || '').toLowerCase();
+    if (['pumpfun', 'x', 'telegram'].includes(from)) return from;
+    let h = ''; try { h = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch {}
+    if (!h || h === 'proofofpump.dev') return 'direct';
+    return /(^|\.)pump\.fun$/.test(h) ? 'pumpfun' : /^(x\.com|t\.co|twitter\.com)$/.test(h) ? 'x' : /(^|\.)(t\.me|telegram\.org)$/.test(h) ? 'telegram' : 'other';
+  },
+  add(kind) { return this.on ? LB.req('rpc/bump', { method: 'POST', body: JSON.stringify({ p_kind: kind, p_source: this.source() }) }) : Promise.resolve(); },
+  async show() {
+    if (!LB.global) return;
+    try {
+      const t = await (await LB.req('rpc/totals', { method: 'POST', body: '{}' })).json();
+      $('#liveLabel').textContent = CONFIG.counterLabel; $('#liveVisitors').textContent = Number(t.visitors).toLocaleString(); $('#liveCerts').textContent = Number(t.certificates).toLocaleString(); $('#liveSplit').replaceChildren(...Object.entries(GAMES).map(([id, g]) => { const s = el('span', '', g.name + ' '); s.append(el('strong', '', Number(t[id] || 0).toLocaleString())); return s; })); $('#live').hidden = false;
+    } catch {}
+  },
+  async start() {
+    const jobs = [this.add('view')];
+    if (this.on && !store.get('pop_seen', false)) jobs.push(this.add('visitor').then(() => store.set('pop_seen', true)));
+    await Promise.allSettled(jobs); this.show();
   }
 };
 async function drawBoards() {
@@ -370,8 +397,14 @@ function finish(reason) {
   const again = btn('Play again', 'solid', () => { build(); resume(); });
   const text = `I scored ${score.toLocaleString()} in ${g.name}. Official rank: ${rank}.\n\nDev, check DM.`;
   const x = btn('Post on X', '', () => open('https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://proofofpump.dev/'), '_blank', 'noopener'));
-  const cert = btn('Certificate', '', () => certificate(g.name, score, rank, cleanName(inp.value) || 'Unnamed Dev'));
-  show(el('h3', '', rank), el('div', 'big', score.toLocaleString()), el('p', '', reason), form, msg, row(again, x, cert));
+  let issued = false; // one certificate per finished game, however many times it is downloaded
+  const cert = btn('Certificate', '', () => {
+    certificate(g.name, score, rank, cleanName(inp.value) || 'Unnamed Dev');
+    if (!issued) { issued = true; Count.add('certificate_' + id).then(() => Count.show()).catch(() => { issued = false; }); }
+  });
+  const boards = btn('See leaderboard', '', () => { stage.close(); setTimeout(() => $('#leaderboard').scrollIntoView(), 60); });
+  const back = btn('Back to site', '', () => stage.close());
+  show(el('h3', '', rank), el('div', 'big', score.toLocaleString()), el('p', '', reason), form, msg, row(again, boards, x, cert, back));
 }
 function certificate(gname, score, rank, name) {
   const c = el('canvas'); c.width = 1200; c.height = 675; const g = c.getContext('2d');
@@ -409,3 +442,4 @@ for (const [id, g] of Object.entries(GAMES)) {
   paint(); document.fonts?.ready.then(paint);
 }
 drawBoards();
+Count.start();

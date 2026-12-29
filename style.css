@@ -47,6 +47,8 @@ h3{margin:0;color:var(--navy);font-size:22px;letter-spacing:-.01em;line-height:1
 .figures dl{display:grid;grid-template-columns:repeat(4,1fr);margin-block:0}
 .figures dl>div{padding:34px 24px 34px 0}.figures dl>div+div{padding-left:24px;border-left:1px solid var(--line)}
 .figures dt{font-size:36px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.1}.figures dd{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--mute)}
+.figures .live{grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}.live>div{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}.figures .live dt{font-size:52px;color:var(--red-deep);font-variant-numeric:tabular-nums}.figures .live dd{margin:0}.split{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;color:var(--ink)}.split span{white-space:nowrap}.split strong{color:var(--red-deep);font-variant-numeric:tabular-nums}
+.live b{display:block;color:var(--navy);font-size:18px;line-height:1.3}
 .exhibits{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 figure{margin:0}figure svg{display:block;width:100%;border:1px solid var(--line)}figcaption{margin-top:12px;font:400 16px/1.45 var(--serif)}
 .table-scroll{overflow-x:auto;background:#fff;border:1px solid var(--line)}
@@ -99,5 +101,6 @@ dialog[open]{display:flex;flex-direction:column}
 .pads button{flex:1;max-width:130px;height:54px;background:var(--navy2);border:1px solid #6d86a2;color:#fff;border-radius:4px;font-weight:600;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 
 @media(max-width:900px){nav{display:none}.dm-btn{margin-left:auto}.hero-grid,.two{grid-template-columns:1fr;gap:44px}.exhibits,.modules,.boards,.clients{grid-template-columns:1fr}.figures dl{grid-template-columns:1fr 1fr}.figures dl>div:nth-child(3){padding-left:0;border-left:0}.figures dl>div:nth-child(n+3){border-top:1px solid var(--line)}section{padding:64px 0}.figures{padding:0}.hero{padding:52px 0 60px}.inbox{height:340px}}
+@media(max-width:700px){.figures .live{grid-template-columns:1fr}.figures .live>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.figures .live dt{font-size:44px}}
 @media(max-width:480px){.wrap{width:calc(100% - 32px)}.client{grid-template-columns:64px 1fr;gap:14px}.client svg{width:64px;height:64px}.figures dt{font-size:29px}.figures dl>div{padding-right:12px}.dm-btn{padding:0 13px}.stage-bar{gap:8px;padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
