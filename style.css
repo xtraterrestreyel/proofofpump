@@ -62,6 +62,7 @@ thead th{background:var(--navy);color:#fff;font-size:18px}thead small{display:bl
 .module>div{padding:22px;display:flex;flex-direction:column;flex:1}
 .module p{margin:10px 0 20px;font-size:16px;line-height:1.5}.module .btn{margin-top:auto;justify-content:center}
 .board-head{margin:64px 0 20px}.board-head .fine{margin-top:6px}
+.periods{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:18px}.tabs{display:flex;border:1.5px solid var(--navy);border-radius:3px;overflow:hidden}.tabs button{border:0;background:#fff;color:var(--navy);font-weight:600;font-size:15px;min-height:44px;padding:0 18px;white-space:nowrap}.tabs button+button{border-left:1.5px solid var(--navy)}.tabs button:hover{background:var(--tint)}.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}.tabs button:focus-visible{outline-offset:-5px}#boardTimer{margin:0;font-size:15px;color:var(--mute)}#boardTimer b{color:var(--red-deep);font-variant-numeric:tabular-nums}
 .boards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .board{border-top:3px solid var(--navy);padding-top:14px;min-width:0}.board h4{margin:0 0 8px;font-size:17px}
 .board ol{list-style:none;margin:0;padding:0;font-size:15px}

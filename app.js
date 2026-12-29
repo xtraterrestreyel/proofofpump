@@ -82,13 +82,13 @@ const LB = {
     return fetch(CONFIG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + path, { ...opt, headers: h }).then(r => { if (!r.ok) throw Error(r.status); return r; });
   },
   local: g => store.get('pop_' + g, []),
-  async top(g) {
-    if (this.global) return (await this.req(`scores?game=eq.${g}&select=name,score&order=score.desc,created_at.asc&limit=10`)).json();
-    return this.local(g).slice(0, 10);
+  async top(g, since) {
+    if (this.global) return (await this.req(`scores?game=eq.${g}${since ? '&created_at=gte.' + new Date(since).toISOString() : ''}&select=name,score&order=score.desc,created_at.asc&limit=10`)).json();
+    return this.local(g).filter(r => (r.t || 0) >= since).slice(0, 10);
   },
   async submit(g, name, score) {
     if (this.global) return this.req('scores', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ game: g, name, score }) });
-    store.set('pop_' + g, [...this.local(g), { name, score }].sort((a, b) => b.score - a.score).slice(0, 50));
+    store.set('pop_' + g, [...this.local(g), { name, score, t: Date.now() }].sort((a, b) => b.score - a.score).slice(0, 200));
   }
 };
 /* ---------- Visitor and certificate counters ---------- */
@@ -116,18 +116,31 @@ const Count = {
     await Promise.allSettled(jobs); this.show();
   }
 };
+// Daily boards restart at midnight UTC, weekly boards at midnight UTC on Monday.
+const DAY = 864e5, WEEK = 7 * DAY, MON = 4 * DAY; // 5 January 1970 was a Monday
+let period = 'all', drawId = 0, resetAt = 0;
+const since = (now = Date.now()) => period === 'day' ? Math.floor(now / DAY) * DAY : period === 'week' ? Math.floor((now - MON) / WEEK) * WEEK + MON : 0;
+function tick() {
+  if (period === 'all') { $('#boardTimer').textContent = 'Never resets. This goes on your permanent record.'; return; }
+  let s = Math.ceil((resetAt - Date.now()) / 1000); if (s <= 0) { drawBoards(); return; }
+  const d = Math.floor(s / 86400), p = n => String(n).padStart(2, '0'); s %= 86400;
+  $('#boardTimer').replaceChildren('Records shredded in ', el('b', '', `${d ? d + 'd ' : ''}${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`));
+}
+$$('#periods button').forEach(b => b.onclick = () => { period = b.dataset.p; $$('#periods button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawBoards(); });
+setInterval(() => { if (!document.hidden && period !== 'all') tick(); }, 1000);
 async function drawBoards() {
+  const me = ++drawId, from = since(), when = { day: ' today', week: ' this week', all: '' }[period]; resetAt = from + (period === 'day' ? DAY : WEEK); tick();
   $('#boardNote').textContent = LB.global ? 'Top ten developers worldwide.' : 'Scores are currently saved on this device only.';
   const out = await Promise.all(Object.entries(GAMES).map(async ([id, g]) => {
     const d = el('div', 'board'); d.append(el('h4', '', g.name));
     try {
-      const rows = await LB.top(id);
-      if (!rows.length) d.append(el('p', '', 'Nobody has completed this module. HR has been notified.'));
+      const rows = await LB.top(id, from);
+      if (!rows.length) d.append(el('p', '', `Nobody has completed this module${when}. HR has been notified.`));
       else { const ol = el('ol'); rows.forEach((r, i) => { const li = el('li'); li.append(el('span', '', i + 1), el('b', '', r.name), el('span', '', Number(r.score).toLocaleString())); ol.append(li); }); d.append(ol); }
     } catch { d.append(el('p', '', 'The leaderboard did not load. Refresh to try again.')); }
     return d;
   }));
-  $('#boards').replaceChildren(...out);
+  if (me === drawId) $('#boards').replaceChildren(...out);
 }
 
 /* ---------- Sound ---------- */
