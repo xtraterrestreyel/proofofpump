@@ -111,7 +111,7 @@ dialog[open]{display:flex;flex-direction:column}
 .buy-title{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:end}
 .buy-hero h1{font-size:clamp(42px,6.2vw,80px)}.buy-hero .lede{margin:20px 0 0}.buy-hero .ca{margin:0}
 .desk-section{padding:44px 0 72px}
-.desk-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start}
+.desk-grid{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:32px;align-items:start}
 .desk-section .wrap{width:min(1360px,100% - 40px)}
 .chart-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:14px}.chart-bar .btn[aria-pressed=true]{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
 .chart-box{height:760px;border:1px solid var(--line);background:#fff;transition:transform .6s}.chart-box iframe{width:100%;height:100%;border:0;display:block}.chart-box.flipped{transform:rotate(180deg)}
