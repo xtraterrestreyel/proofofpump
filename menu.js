@@ -1,4 +1,5 @@
 /* The menu button on phones and small screens */
+document.addEventListener('touchstart', () => {}, { passive: true }); // lets buttons show their pressed look on iPhones
 (() => {
   const b = document.querySelector('.menu-btn'), n = document.getElementById('menu'); if (!b || !n) return;
   const set = on => { n.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
