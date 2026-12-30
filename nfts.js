@@ -55,7 +55,15 @@
   let M = MINT;
   try { if (sessionStorage.getItem('dave-practice')) M = { ...JSON.parse(localStorage.getItem('dave-setup-devnet')), network: 'devnet' }; } catch { /* no practice run */ }
   who.closest('label').hidden = !M.machine;
-  if (!M.machine) return;
+  if (!M.machine) {
+    // Before launch the Mint button is on show, and tells people it is not open yet
+    $('#unminted').hidden = true; $('#mintBox').hidden = false;
+    $('#mPrice').textContent = 'Mint coming soon'; $('#mCount').textContent = `0 of ${GUYS.total.toLocaleString('en-US')} minted`; $('#mBar').style.width = '0';
+    $('#mFine').textContent = 'These are real NFTs, coming to Solana. Anyone selling you one today is Dave.';
+    $('#mGo').textContent = 'Mint'; $('#mOut').hidden = true;
+    $('#mGo').onclick = () => { $('#mMsg').textContent = 'The mint is not live yet. It opens soon, right here on this page. We will not DM you about it.'; };
+    return;
+  }
   const dev = M.network === 'devnet', RPC = CONFIG.supabaseUrl.replace(/\/$/, '') + '/functions/v1/pop-rpc' + (dev ? '?net=devnet' : '');
   const box = $('#mintBox'), go = $('#mGo'), out = $('#mOut'), msg = $('#mMsg'); let L, umi, sale, conn, busy = false;
   $('#unminted').hidden = true; box.hidden = false; go.disabled = true; msg.textContent = 'Opening the hiring office...';
@@ -67,7 +75,7 @@
     $('#mPrice').textContent = sol(sale.price); $('#mCount').textContent = `${hired.toLocaleString('en-US')} of ${GUYS.total.toLocaleString('en-US')} hired`; $('#mBar').style.width = hired / GUYS.total * 100 + '%';
     $('#mFine').textContent = `You pay ${sol(sale.price)} plus about 0.004 SOL in network fees. The guy is random and all sales are final.`;
     go.disabled = busy || (conn && (!sale.open || !left)); out.hidden = !conn || busy;
-    go.textContent = busy ? 'Working...' : !left ? 'Everyone is hired' : !sale.open ? (conn ? 'Hiring is closed' : 'Connect wallet') : conn ? 'Hire a random guy' : 'Connect wallet to hire';
+    go.textContent = busy ? 'Working...' : !left ? 'Everyone is hired' : !sale.open ? (conn ? 'Hiring is closed' : 'Connect wallet') : conn ? 'Mint a random guy' : 'Connect wallet to mint';
   }
   async function refresh() { sale = await L.sale(umi, M.machine); draw(); }
   async function people() {
