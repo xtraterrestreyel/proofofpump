@@ -191,6 +191,7 @@ const GUYS = (() => {
 
   /* ---------- The card: bubble on the front, badge on the back ---------- */
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const traits = g => [['Employee', `No. ${String(g.no).padStart(4, '0')}`], ['Disguise', g.c.l], g.mix ? ['Hat', hatName(g)] : ['Relation', 'None to the others'], ['Mustache', g.no === 1 || OWN[g.stache] ? g.stache : g.dye + ' ' + g.stache.replace('The ', '')], ['Eyewear', g.eyes], ['Background', g.bg]];
   function card(g) {
     const box = el('div', 'guy-card'), inner = el('div', 'gc-in'), a = el('div', 'gc-front'), b = el('div', 'gc-back');
     let at = Math.floor(Math.random() * g.says.length);
@@ -201,7 +202,7 @@ const GUYS = (() => {
       const top = el('div', 'gb-top'); top.append(el('i'), el('b', '', 'Proof of Pump'));
       const mid = el('div', 'gb-mid'), ph = el('div', 'gb-ph'), who = el('div', 'gb-who'); ph.innerHTML = art(g, 10);
       who.append(el('strong', '', g.name), el('span', '', g.job), el('em', '', g.no === 1 ? 'Is this Dave? Yes.' : 'Is this Dave? No.')); mid.append(ph, who);
-      const dl = el('dl'); for (const [k, v] of [['Employee', `No. ${String(g.no).padStart(4, '0')}`], ['Disguise', g.c.l], g.mix ? ['Hat', hatName(g)] : ['Relation', 'None to the others'], ['Mustache', g.no === 1 || OWN[g.stache] ? g.stache : g.dye + ' ' + g.stache.replace('The ', '')], ['Eyewear', g.eyes], ['Background', g.bg]]) { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); dl.append(d); }
+      const dl = el('dl'); for (const [k, v] of traits(g)) { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); dl.append(d); }
       const sg = el('div', 'gb-sign'), nm = el('p'); if (g.no > 1) nm.append(el('s', '', 'Dave'), ' '); nm.append(el('u', '', g.sign || 'Dave')); sg.append(nm, el('small', '', 'Signature'), el('span', 'gb-rare r-' + g.rare.split(' ')[0].toLowerCase(), g.rare));
       b.append(top, mid, dl, sg);
     };
@@ -214,5 +215,5 @@ const GUYS = (() => {
   /* ---------- Random without repeats, even across refreshes ---------- */
   const seen = { get(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } } };
   function shuffle(a) { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.floor(Math.random() * i--); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  return { all, CAST, STACHE, DYE, look: v => { LOOK = v; }, art, face, card, shuffle, seen, total: TOTAL };
+  return { all, traits, CAST, STACHE, DYE, look: v => { LOOK = v; }, art, face, card, shuffle, seen, total: TOTAL };
 })();

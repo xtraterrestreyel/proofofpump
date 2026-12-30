@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Mint setup | Proof of Pump</title>
+<link rel="stylesheet" href="style.css?v=15">
+<style>.su{max-width:760px;margin:0 auto;padding:40px 20px 90px}.su h1{color:var(--navy);font-size:44px;letter-spacing:-.03em}.su h2{font-size:26px;margin:38px 0 8px}.su p{line-height:1.55;margin:8px 0}.su label{display:grid;gap:6px;font-weight:600;font-size:15px}.su input[type=text]{font:inherit;font-weight:400;height:46px;border:1.5px solid var(--navy);border-radius:3px;padding:0 12px;width:210px}.su .row{align-items:end;margin-top:14px}.net{display:flex;gap:0;margin:20px 0}.net button{flex:1;min-height:52px;border:1.5px solid var(--navy);background:#fff;font:inherit;font-weight:600;color:var(--navy);cursor:pointer}.net button[aria-pressed=true]{background:var(--navy);color:#fff}.su ol{list-style:none;padding:0;margin:18px 0}.su li{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px}.su li b{white-space:nowrap}.su li.ok b{color:var(--green)}#log{min-height:26px;font-weight:600}#log.bad{color:var(--red-deep)}.su code{overflow-wrap:anywhere}.su pre{background:var(--tint);border:1px solid var(--line);padding:14px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.su [hidden]{display:none!important}.su .btn:disabled{opacity:.5}</style></head>
+<body><main class="su">
+<h1>Mint setup</h1>
+<p>Only the wallet that sets this up can change the price or open and close the mint. This page never asks for a secret key or seed phrase.</p>
+<div class="net" role="group" aria-label="Network"><button data-net="devnet">Practice (free test SOL)</button><button data-net="mainnet">The real thing</button></div>
+<p id="netNote"></p>
+<div class="row"><button class="btn solid" id="con">Connect wallet</button></div><div id="pick" class="row"></div>
+<p id="log" role="status"></p>
+<section id="work" hidden style="padding:0">
+  <h2>1. Set it up</h2>
+  <div class="row"><label>Price in SOL<input type="text" id="price" inputmode="decimal" value="0.05"></label><label>Keep for yourself<input type="text" id="kept" value="1, 388"></label></div>
+  <ol id="steps"></ol>
+  <button class="btn solid" id="run">Set it up</button>
+  <div id="after" hidden>
+    <h2>2. Open or close it</h2>
+    <p id="state"></p>
+    <div class="row"><button class="btn solid" id="open">Open the mint</button><button class="btn" id="close">Close the mint</button><button class="btn" id="save">Save the new price</button></div>
+    <div id="live"></div>
+  </div>
+</section>
+</main>
+<script src="config.js?v=15"></script><script src="nft-mint.js?v=15"></script><script src="setup.js?v=15"></script></body></html>
