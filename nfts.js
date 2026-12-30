@@ -39,7 +39,7 @@
   $('#tools').onsubmit = e => {
     e.preventDefault(); const g = GUYS.all[Number(num.value) - 1];
     if (!num.value.trim()) return load();
-    if (!g) { $('#found').textContent = 'Nobody has that number. Pick one from 1 to 1000.'; return; }
+    if (!g) { $('#found').textContent = 'Nobody has that number. Pick one from 1 to 2222.'; return; }
     kind.value = ''; list = [g]; at = 0; $('#grid').textContent = ''; $('#found').textContent = 'Found him. He says it was not him.'; more();
   };
   load();

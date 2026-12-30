@@ -36,19 +36,20 @@ for (const [m, q, n, r] of CLIENTS) {
 const PITCHES = ['Dev, check DM', 'I have proof of pump', 'My community is 50k strong, all organic', 'I can get you trending, just 2 SOL', 'Pay after pump (deposit first)', 'Not a scam ser, ask anyone', 'Dev why you ignore me', 'Last chance dev', 'Hello dev, nice project, what is it', 'I pumped the last one 400x, now deleted', 'I have 14 alpha groups waiting', 'Dev I am outside', 'gm dev, serious offer', 'Your marketing is weak ser', 'I can bring whales', 'Dev?', 'Send 0.5 SOL to start the pump', 'Trust me I am verified'];
 const NAMES = ['PumpKing_Real', 'CryptoMarkus', 'Alpha.Whale.HQ', 'NotABot4471', 'MarketingGod', 'TrendingPro', 'RealPumpKing2', 'SerCalls', 'GemHunter_VIP', 'OrganicDave'];
 let unread = 99;
-// Senders come from guys.js. Nobody repeats until most of the 1,000 have had a turn, even after a refresh.
-const recentGuys = GUYS.seen.get('pop-guys').slice(-600), recentLines = GUYS.seen.get('pop-lines').slice(-150);
+// Senders come from guys.js. Nobody repeats until most of them have had a turn, and a line waits for 500 others first, even after a refresh.
+const recentGuys = GUYS.seen.get('pop-guys').slice(-1500), recentLines = GUYS.seen.get('pop-lines').slice(-500);
 let queue = [], threads = [];
 function nextGuy() {
   if (!queue.length) queue = GUYS.shuffle(GUYS.all.filter(g => !recentGuys.includes(g.no) && !threads.some(t => t.g === g)));
   if (!queue.length) { recentGuys.length = 0; return nextGuy(); }
-  const g = queue.pop(); recentGuys.push(g.no); if (recentGuys.length > 600) recentGuys.shift(); GUYS.seen.set('pop-guys', recentGuys); return g;
+  const g = queue.pop(); if (!freshLines(g).length) return nextGuy(); recentGuys.push(g.no); if (recentGuys.length > 1500) recentGuys.shift(); GUYS.seen.set('pop-guys', recentGuys); return g;
 }
+const lineKey = s => s.replace(/[\d.]+/g, '#');   // "2 SOL" and "3 SOL" count as the same line
+const freshLines = g => g.says.filter(s => !recentLines.includes(lineKey(s)));
 function nextLine(t) {
-  const left = t.g.says.filter(s => !t.used.includes(s)), fresh = left.filter(s => !recentLines.includes(s));
-  const s = t.used.length ? (fresh[0] || left[0]) : pick(fresh.length ? fresh : t.g.says);
+  const left = freshLines(t.g).filter(s => !t.used.includes(s)), s = t.used.length ? left[0] : pick(left);
   if (!s) return null;
-  t.used.push(s); recentLines.push(s); if (recentLines.length > 150) recentLines.shift(); GUYS.seen.set('pop-lines', recentLines); return s;
+  t.used.push(s); recentLines.push(lineKey(s)); if (recentLines.length > 500) recentLines.shift(); GUYS.seen.set('pop-lines', recentLines); return s;
 }
 function bump() {
   unread += 1 + Math.floor(Math.random() * 3);
@@ -58,7 +59,7 @@ function bump() {
 function top_(t) { const ul = $('#inboxList'); ul.prepend(t.li); while (ul.children.length > 7) { const old = ul.lastChild; threads = threads.filter(q => q.li !== old); old.remove(); } }
 function addDM(quiet) {
   // Half the time, someone who already wrote tries again
-  const again = !quiet && Math.random() < .5 ? pick(threads.filter(t => t.used.length < t.g.says.length && !t.busy)) : null;
+  const again = !quiet && Math.random() < .5 ? pick(threads.filter(t => !t.busy && freshLines(t.g).some(s => !t.used.includes(s)))) : null;
   if (again) {
     const t = again; t.busy = true; t.p.textContent = 'typing...'; t.p.className = 'typing'; top_(t);
     setTimeout(() => { const s = nextLine(t); t.busy = false; t.p.className = ''; if (s) t.p.textContent = s; t.n.textContent = t.used.length; t.n.hidden = false; bump(); }, calm ? 0 : 900);
