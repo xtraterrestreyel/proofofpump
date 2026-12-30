@@ -36,17 +36,41 @@ for (const [m, q, n, r] of CLIENTS) {
 const PITCHES = ['Dev, check DM', 'I have proof of pump', 'My community is 50k strong, all organic', 'I can get you trending, just 2 SOL', 'Pay after pump (deposit first)', 'Not a scam ser, ask anyone', 'Dev why you ignore me', 'Last chance dev', 'Hello dev, nice project, what is it', 'I pumped the last one 400x, now deleted', 'I have 14 alpha groups waiting', 'Dev I am outside', 'gm dev, serious offer', 'Your marketing is weak ser', 'I can bring whales', 'Dev?', 'Send 0.5 SOL to start the pump', 'Trust me I am verified'];
 const NAMES = ['PumpKing_Real', 'CryptoMarkus', 'Alpha.Whale.HQ', 'NotABot4471', 'MarketingGod', 'TrendingPro', 'RealPumpKing2', 'SerCalls', 'GemHunter_VIP', 'OrganicDave'];
 let unread = 99;
-function addDM() {
+// Senders come from guys.js. Nobody repeats until most of the 1,000 have had a turn, even after a refresh.
+const recentGuys = GUYS.seen.get('pop-guys').slice(-600), recentLines = GUYS.seen.get('pop-lines').slice(-150);
+let queue = [], threads = [];
+function nextGuy() {
+  if (!queue.length) queue = GUYS.shuffle(GUYS.all.filter(g => !recentGuys.includes(g.no) && !threads.some(t => t.g === g)));
+  if (!queue.length) { recentGuys.length = 0; return nextGuy(); }
+  const g = queue.pop(); recentGuys.push(g.no); if (recentGuys.length > 600) recentGuys.shift(); GUYS.seen.set('pop-guys', recentGuys); return g;
+}
+function nextLine(t) {
+  const left = t.g.says.filter(s => !t.used.includes(s)), fresh = left.filter(s => !recentLines.includes(s));
+  const s = t.used.length ? (fresh[0] || left[0]) : pick(fresh.length ? fresh : t.g.says);
+  if (!s) return null;
+  t.used.push(s); recentLines.push(s); if (recentLines.length > 150) recentLines.shift(); GUYS.seen.set('pop-lines', recentLines); return s;
+}
+function bump() {
   unread += 1 + Math.floor(Math.random() * 3);
-  const li = el('li'); li.innerHTML = guy(Math.floor(Math.random() * 4), pick(['#cbd6e2', '#e7d5b8', '#cfe3d5', '#e3cfd8']));
-  li.append(el('b', '', pick(NAMES)), el('time', '', 'now'), el('p', '', pick(PITCHES)));
-  const ul = $('#inboxList'); ul.prepend(li); while (ul.children.length > 7) ul.lastChild.remove();
   $$('[data-badge]').forEach(b => { b.textContent = unread; b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); });
   document.title = `(${unread}) Dev, check DM | Proof of Pump`;
 }
-for (let i = 0; i < 6; i++) addDM();
+function top_(t) { const ul = $('#inboxList'); ul.prepend(t.li); while (ul.children.length > 7) { const old = ul.lastChild; threads = threads.filter(q => q.li !== old); old.remove(); } }
+function addDM(quiet) {
+  // Half the time, someone who already wrote tries again
+  const again = !quiet && Math.random() < .5 ? pick(threads.filter(t => t.used.length < t.g.says.length && !t.busy)) : null;
+  if (again) {
+    const t = again; t.busy = true; t.p.textContent = 'typing...'; t.p.className = 'typing'; top_(t);
+    setTimeout(() => { const s = nextLine(t); t.busy = false; t.p.className = ''; if (s) t.p.textContent = s; t.n.textContent = t.used.length; t.n.hidden = false; bump(); }, calm ? 0 : 900);
+    return;
+  }
+  const g = nextGuy(), li = el('li'), a = el('a'), t = { g, li, used: [], n: el('i', '', '1'), p: el('p') };
+  a.href = 'nfts.html#' + g.no; a.innerHTML = GUYS.face(g); t.n.hidden = true; t.p.textContent = nextLine(t);
+  a.append(el('b', '', g.name), t.n, t.p); li.append(a); threads.push(t); top_(t); bump();
+}
+for (let i = 0; i < 6; i++) addDM(true);
 setInterval(() => { if (!document.hidden && !$('#stage').open) addDM(); }, calm ? 9000 : 2600);
-const flood = () => { for (let i = 0; i < 5; i++) setTimeout(addDM, i * 110); };
+const flood = () => { for (let i = 0; i < 5; i++) setTimeout(() => addDM(true), i * 110); };
 $('#markRead').onclick = e => { e.target.textContent = pick(['Nice try', 'They noticed', 'Now they know you are online']); flood(); setTimeout(() => e.target.textContent = 'Mark all as read', 2200); };
 $('[data-more]').onclick = () => { $('#top').scrollIntoView(); flood(); };
 
